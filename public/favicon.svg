@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="vrGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="55%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#090c10" />
+  <rect x="2" y="2" width="60" height="60" rx="14" stroke="url(#vrGrad)" stroke-opacity="0.48" stroke-width="2" />
+  <path d="M14 20L24.5 44L35 20" stroke="url(#vrGrad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M36 44V20H45.5C49.6421 20 53 23.134 53 27C53 30.866 49.6421 34 45.5 34H36M45 34L52 44" stroke="#f4f4f5" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
