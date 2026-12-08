@@ -1,16 +1,18 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
-  AlertCircle,
+  ArrowRight,
+  Briefcase,
   Check,
-  CheckCircle2,
   Copy,
-  Info,
-  Loader2,
+  Database,
+  Download,
+  Layers,
   Mail,
   MapPin,
   Phone,
-  Send,
+  Server,
+  Sparkles,
 } from 'lucide-react';
 import { GitHubIcon, LinkedInIcon } from '../components/BrandIcons';
 import { PERSONAL_INFO } from '../data/personal';
@@ -18,33 +20,68 @@ import { SOCIAL_LINKS } from '../data/social';
 import SectionHeading from '../components/SectionHeading';
 import MagneticButton from '../components/MagneticButton';
 import TiltCard from '../components/TiltCard';
-import { validateContactForm } from '../utils/validators';
-import { getContactConfig, submitContactMessage } from '../utils/contactService';
 
-const INITIAL_FORM = {
-  name: '',
-  email: '',
-  subject: '',
-  message: '',
-};
+const COLLABORATION_AREAS = [
+  {
+    id: 'backend',
+    title: 'Backend Engineering',
+    description:
+      'RESTful APIs, authentication, and business logic with Python, Django, DRF, Flask, and FastAPI.',
+    icon: Server,
+    accent: 'emerald',
+  },
+  {
+    id: 'fullstack',
+    title: 'Full-Stack Delivery',
+    description:
+      'Responsive React.js & Redux Toolkit interfaces paired cleanly with Django backend services.',
+    icon: Layers,
+    accent: 'amber',
+  },
+  {
+    id: 'data',
+    title: 'Databases & Integrations',
+    description:
+      'Relational schema design in PostgreSQL & MySQL along with Razorpay payment and PDF workflows.',
+    icon: Database,
+    accent: 'emerald',
+  },
+  {
+    id: 'availability',
+    title: 'Engagement & Work Mode',
+    description:
+      'Ready for full-time Python/Django roles and collaborative builds across on-site, hybrid, or remote teams.',
+    icon: Briefcase,
+    accent: 'amber',
+  },
+];
+
+const INQUIRY_TOPICS = [
+  {
+    id: 'role',
+    label: 'Python / Django Role',
+    subject: 'Python / Django Developer Opportunity',
+  },
+  {
+    id: 'fullstack',
+    label: 'Full-Stack Build',
+    subject: 'Full-Stack React & Django Project Inquiry',
+  },
+  {
+    id: 'backend',
+    label: 'API & Backend Work',
+    subject: 'Backend API Development Discussion',
+  },
+  {
+    id: 'connect',
+    label: 'General Connect',
+    subject: 'Connecting via Portfolio',
+  },
+];
 
 export default function ContactSection() {
-  const contactConfig = useMemo(() => getContactConfig(), []);
-  const [formData, setFormData] = useState(INITIAL_FORM);
-  const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState({ type: 'idle', message: '' });
   const [copiedField, setCopiedField] = useState('');
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-    if (errors[name]) {
-      setErrors((prev) => ({ ...prev, [name]: '' }));
-    }
-    if (status.type === 'error' || status.type === 'success') {
-      setStatus({ type: 'idle', message: '' });
-    }
-  };
+  const [selectedTopic, setSelectedTopic] = useState(INQUIRY_TOPICS[0]);
 
   const handleCopy = async (key, value) => {
     try {
@@ -56,36 +93,9 @@ export default function ContactSection() {
     }
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    const validationErrors = validateContactForm(formData);
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
-      setStatus({
-        type: 'error',
-        message: 'Please correct the highlighted fields before sending.',
-      });
-      return;
-    }
-
-    setErrors({});
-    setStatus({ type: 'loading', message: 'Sending your message...' });
-
-    try {
-      const result = await submitContactMessage(formData);
-      setStatus({ type: 'success', message: result.message });
-      setFormData(INITIAL_FORM);
-    } catch (err) {
-      setStatus({
-        type: 'error',
-        message:
-          err instanceof Error
-            ? err.message
-            : 'Unable to send your message right now. Please try emailing directly.',
-      });
-    }
-  };
+  const mailtoHref = `${SOCIAL_LINKS.email.href}?subject=${encodeURIComponent(
+    selectedTopic.subject
+  )}`;
 
   return (
     <section id="contact" className="relative z-20 py-16 sm:py-24 lg:py-28">
@@ -97,18 +107,18 @@ export default function ContactSection() {
           description="Open to Python Developer opportunities, Django/Flask/FastAPI backend roles, and collaborative full-stack builds."
         />
 
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Left Column: Emerald-Lit Portrait + Thiruvananthapuram Contact Card */}
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
+          {/* Left Column: Emerald-Lit Portrait + Direct Contact Details */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.5 }}
-            className="lg:col-span-5 flex flex-col gap-6"
+            className="lg:col-span-5 flex"
           >
-            <TiltCard maxTilt={4} className="overflow-hidden">
+            <TiltCard maxTilt={4} className="flex h-full w-full flex-col overflow-hidden">
               {/* Warm-Lit Emerald Shirt Portrait */}
-              <div className="group relative aspect-[16/11] overflow-hidden border-b border-white/10 bg-[#0d1218]">
+              <div className="group relative aspect-[16/11] shrink-0 overflow-hidden border-b border-white/10 bg-[#0d1218]">
                 <img
                   src={PERSONAL_INFO.connectImage}
                   alt={`${PERSONAL_INFO.fullName} — available for collaboration`}
@@ -138,72 +148,74 @@ export default function ContactSection() {
                 </div>
               </div>
 
-              <div className="relative z-10 p-5 sm:p-6 space-y-5">
-                {/* Location Summary */}
-                <div className="flex items-center gap-3 rounded-2xl border border-emerald-400/20 bg-[#0d1218] p-4">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-400/25 bg-emerald-500/10 text-emerald-300">
-                    <MapPin className="h-5 w-5" />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-sm sm:text-base font-semibold text-white">
-                      {SOCIAL_LINKS.location.value}
-                    </p>
-                    <p className="text-xs text-zinc-400">
-                      Available for on-site, hybrid, and remote roles
-                    </p>
-                  </div>
-                </div>
-
-                {/* Direct Contact Details */}
-                <div className="space-y-3">
-                  <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-400">
-                    Direct Contact
-                  </h3>
-
-                  {/* Email */}
-                  <div className="flex items-center justify-between gap-2.5 rounded-2xl border border-white/10 bg-[#0d1218] px-3.5 sm:px-4 py-3">
-                    <a
-                      href={SOCIAL_LINKS.email.href}
-                      className="flex min-w-0 items-center gap-2.5 sm:gap-3 text-xs sm:text-sm text-zinc-200 hover:text-emerald-300"
-                    >
-                      <Mail className="h-4 w-4 shrink-0 text-emerald-400" />
-                      <span className="truncate">{SOCIAL_LINKS.email.address}</span>
-                    </a>
-                    <button
-                      type="button"
-                      onClick={() => handleCopy('email', SOCIAL_LINKS.email.address)}
-                      aria-label="Copy email address"
-                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-[#11161d] text-zinc-300 transition-colors hover:border-emerald-400/45 hover:text-emerald-300"
-                    >
-                      {copiedField === 'email' ? (
-                        <Check className="h-3.5 w-3.5 text-emerald-400" />
-                      ) : (
-                        <Copy className="h-3.5 w-3.5" />
-                      )}
-                    </button>
+              <div className="relative z-10 flex flex-1 flex-col justify-between gap-5 p-5 sm:p-6">
+                <div className="space-y-5">
+                  {/* Location Summary */}
+                  <div className="flex items-center gap-3 rounded-2xl border border-emerald-400/20 bg-[#0d1218] p-4">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-400/25 bg-emerald-500/10 text-emerald-300">
+                      <MapPin className="h-5 w-5" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-sm sm:text-base font-semibold text-white">
+                        {SOCIAL_LINKS.location.value}
+                      </p>
+                      <p className="text-xs text-zinc-400">
+                        Available for on-site, hybrid, and remote roles
+                      </p>
+                    </div>
                   </div>
 
-                  {/* Phone */}
-                  <div className="flex items-center justify-between gap-2.5 rounded-2xl border border-white/10 bg-[#0d1218] px-3.5 sm:px-4 py-3">
-                    <a
-                      href={SOCIAL_LINKS.phone.href}
-                      className="flex min-w-0 items-center gap-2.5 sm:gap-3 text-xs sm:text-sm text-zinc-200 hover:text-amber-300"
-                    >
-                      <Phone className="h-4 w-4 shrink-0 text-amber-400" />
-                      <span className="truncate font-mono">{SOCIAL_LINKS.phone.display}</span>
-                    </a>
-                    <button
-                      type="button"
-                      onClick={() => handleCopy('phone', SOCIAL_LINKS.phone.raw)}
-                      aria-label="Copy phone number"
-                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-[#11161d] text-zinc-300 transition-colors hover:border-amber-400/45 hover:text-amber-300"
-                    >
-                      {copiedField === 'phone' ? (
-                        <Check className="h-3.5 w-3.5 text-emerald-400" />
-                      ) : (
-                        <Copy className="h-3.5 w-3.5" />
-                      )}
-                    </button>
+                  {/* Direct Contact Details */}
+                  <div className="space-y-3">
+                    <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-400">
+                      Direct Contact
+                    </h3>
+
+                    {/* Email */}
+                    <div className="flex items-center justify-between gap-2.5 rounded-2xl border border-white/10 bg-[#0d1218] px-3.5 sm:px-4 py-3">
+                      <a
+                        href={SOCIAL_LINKS.email.href}
+                        className="flex min-w-0 items-center gap-2.5 sm:gap-3 text-xs sm:text-sm text-zinc-200 transition-colors hover:text-emerald-300"
+                      >
+                        <Mail className="h-4 w-4 shrink-0 text-emerald-400" />
+                        <span className="truncate">{SOCIAL_LINKS.email.address}</span>
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => handleCopy('email', SOCIAL_LINKS.email.address)}
+                        aria-label="Copy email address"
+                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-[#11161d] text-zinc-300 transition-colors hover:border-emerald-400/45 hover:text-emerald-300"
+                      >
+                        {copiedField === 'email' ? (
+                          <Check className="h-3.5 w-3.5 text-emerald-400" />
+                        ) : (
+                          <Copy className="h-3.5 w-3.5" />
+                        )}
+                      </button>
+                    </div>
+
+                    {/* Phone */}
+                    <div className="flex items-center justify-between gap-2.5 rounded-2xl border border-white/10 bg-[#0d1218] px-3.5 sm:px-4 py-3">
+                      <a
+                        href={SOCIAL_LINKS.phone.href}
+                        className="flex min-w-0 items-center gap-2.5 sm:gap-3 text-xs sm:text-sm text-zinc-200 transition-colors hover:text-amber-300"
+                      >
+                        <Phone className="h-4 w-4 shrink-0 text-amber-400" />
+                        <span className="truncate font-mono">{SOCIAL_LINKS.phone.display}</span>
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => handleCopy('phone', SOCIAL_LINKS.phone.raw)}
+                        aria-label="Copy phone number"
+                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-[#11161d] text-zinc-300 transition-colors hover:border-amber-400/45 hover:text-amber-300"
+                      >
+                        {copiedField === 'phone' ? (
+                          <Check className="h-3.5 w-3.5 text-emerald-400" />
+                        ) : (
+                          <Copy className="h-3.5 w-3.5" />
+                        )}
+                      </button>
+                    </div>
                   </div>
                 </div>
 
@@ -232,180 +244,139 @@ export default function ContactSection() {
             </TiltCard>
           </motion.div>
 
-          {/* Right Column: Validated Configurable Contact Form */}
-          <div className="lg:col-span-7">
-            <div className="rounded-3xl atelier-card p-5 sm:p-8 h-full">
-              {!contactConfig.isConfigured && (
-                <div className="mb-6 flex items-start gap-3 rounded-2xl border border-amber-400/25 bg-amber-500/10 px-4 py-3 text-xs leading-relaxed text-amber-100">
-                  <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
-                  <div>
-                    <p className="font-semibold text-amber-200">
-                      Backend / Email Delivery Not Yet Configured
-                    </p>
-                    <p className="mt-0.5 text-amber-100/80">
-                      This form validates input and sends live HTTP requests once{' '}
-                      <code className="font-mono text-amber-200">VITE_CONTACT_ENDPOINT</code>,{' '}
-                      <code className="font-mono text-amber-200">VITE_WEB3FORMS_ACCESS_KEY</code>, or EmailJS keys are set in{' '}
-                      <code className="font-mono text-amber-200">.env</code>.
-                    </p>
-                  </div>
-                </div>
-              )}
-
-              <form onSubmit={handleSubmit} noValidate className="space-y-5">
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                  <div>
-                    <label
-                      htmlFor="contact-name"
-                      className="block text-xs font-mono uppercase tracking-wider text-zinc-300 mb-2"
-                    >
-                      Name
-                    </label>
-                    <input
-                      id="contact-name"
-                      name="name"
-                      type="text"
-                      autoComplete="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      aria-invalid={Boolean(errors.name)}
-                      aria-describedby={errors.name ? 'error-name' : undefined}
-                      placeholder="Your full name"
-                      className="w-full rounded-xl border border-white/12 bg-[#0d1218] px-4 py-3 text-sm text-white placeholder-zinc-500 transition-colors focus:border-emerald-400 focus:outline-none"
-                    />
-                    {errors.name && (
-                      <p id="error-name" className="mt-1.5 text-xs text-rose-400">
-                        {errors.name}
-                      </p>
-                    )}
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="contact-email"
-                      className="block text-xs font-mono uppercase tracking-wider text-zinc-300 mb-2"
-                    >
-                      Email
-                    </label>
-                    <input
-                      id="contact-email"
-                      name="email"
-                      type="email"
-                      autoComplete="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      aria-invalid={Boolean(errors.email)}
-                      aria-describedby={errors.email ? 'error-email' : undefined}
-                      placeholder="you@company.com"
-                      className="w-full rounded-xl border border-white/12 bg-[#0d1218] px-4 py-3 text-sm text-white placeholder-zinc-500 transition-colors focus:border-emerald-400 focus:outline-none"
-                    />
-                    {errors.email && (
-                      <p id="error-email" className="mt-1.5 text-xs text-rose-400">
-                        {errors.email}
-                      </p>
-                    )}
-                  </div>
+          {/* Right Column: Role Focus & Quick Connect Hub */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.5, delay: 0.08 }}
+            className="lg:col-span-7 flex"
+          >
+            <TiltCard
+              maxTilt={3}
+              glowColor="rgba(245, 158, 11, 0.12)"
+              className="flex h-full w-full flex-col justify-between gap-6 p-5 sm:p-8"
+            >
+              <div className="relative z-10 space-y-6">
+                {/* Availability Header */}
+                <div className="space-y-3">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-mono text-emerald-200">
+                    <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
+                    <span>{PERSONAL_INFO.availabilityBadge}</span>
+                  </span>
+                  <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-white">
+                    Let&apos;s Build Something Reliable Together
+                  </h3>
+                  <p className="text-sm sm:text-base leading-relaxed text-zinc-300">
+                    Whether you&apos;re hiring a Python Developer or looking for a full-stack
+                    collaborator across Django and React.js, choose a topic below to open a
+                    pre-addressed email or grab my resume directly.
+                  </p>
                 </div>
 
-                <div>
-                  <label
-                    htmlFor="contact-subject"
-                    className="block text-xs font-mono uppercase tracking-wider text-zinc-300 mb-2"
-                  >
-                    Subject
-                  </label>
-                  <input
-                    id="contact-subject"
-                    name="subject"
-                    type="text"
-                    value={formData.subject}
-                    onChange={handleChange}
-                    aria-invalid={Boolean(errors.subject)}
-                    aria-describedby={errors.subject ? 'error-subject' : undefined}
-                    placeholder="Role inquiry, project collaboration, or technical discussion"
-                    className="w-full rounded-xl border border-white/12 bg-[#0d1218] px-4 py-3 text-sm text-white placeholder-zinc-500 transition-colors focus:border-emerald-400 focus:outline-none"
-                  />
-                  {errors.subject && (
-                    <p id="error-subject" className="mt-1.5 text-xs text-rose-400">
-                      {errors.subject}
-                    </p>
-                  )}
+                {/* Role & Engineering Fit Grid */}
+                <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                  {COLLABORATION_AREAS.map((area) => {
+                    const Icon = area.icon;
+                    const isAmber = area.accent === 'amber';
+
+                    return (
+                      <div
+                        key={area.id}
+                        className="rounded-2xl border border-white/10 bg-[#0d1218]/90 p-4 transition-colors duration-200 hover:border-emerald-400/35"
+                      >
+                        <div className="flex items-start gap-3">
+                          <span
+                            className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${
+                              isAmber
+                                ? 'border-amber-400/25 bg-amber-500/10 text-amber-300'
+                                : 'border-emerald-400/25 bg-emerald-500/10 text-emerald-300'
+                            }`}
+                          >
+                            <Icon className="h-4 w-4" />
+                          </span>
+                          <div className="min-w-0">
+                            <h4 className="font-display text-sm font-semibold text-white">
+                              {area.title}
+                            </h4>
+                            <p className="mt-1 text-xs leading-relaxed text-zinc-400">
+                              {area.description}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
 
-                <div>
-                  <label
-                    htmlFor="contact-message"
-                    className="block text-xs font-mono uppercase tracking-wider text-zinc-300 mb-2"
-                  >
-                    Message
-                  </label>
-                  <textarea
-                    id="contact-message"
-                    name="message"
-                    rows={5}
-                    value={formData.message}
-                    onChange={handleChange}
-                    aria-invalid={Boolean(errors.message)}
-                    aria-describedby={errors.message ? 'error-message' : undefined}
-                    placeholder="Tell me about your team, role, or project scope..."
-                    className="w-full resize-y rounded-xl border border-white/12 bg-[#0d1218] px-4 py-3 text-sm text-white placeholder-zinc-500 transition-colors focus:border-emerald-400 focus:outline-none"
-                  />
-                  {errors.message && (
-                    <p id="error-message" className="mt-1.5 text-xs text-rose-400">
-                      {errors.message}
-                    </p>
-                  )}
+                {/* Quick Email Topic Selector */}
+                <div className="rounded-2xl border border-white/10 bg-[#0d1218] p-4 sm:p-5 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-mono text-xs uppercase tracking-[0.18em] text-zinc-400">
+                      Quick Inquiry Topic
+                    </span>
+                    <span className="font-mono text-[11px] text-emerald-300/90">
+                      Subject: {selectedTopic.subject}
+                    </span>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2">
+                    {INQUIRY_TOPICS.map((topic) => {
+                      const active = selectedTopic.id === topic.id;
+                      return (
+                        <button
+                          key={topic.id}
+                          type="button"
+                          onClick={() => setSelectedTopic(topic)}
+                          aria-pressed={active}
+                          className={`rounded-xl border px-3.5 py-2 text-xs font-medium transition-all ${
+                            active
+                              ? 'border-emerald-400/50 bg-emerald-500/15 text-emerald-200 shadow-[0_0_20px_-6px_rgba(16,185,129,0.5)]'
+                              : 'border-white/10 bg-[#11161d] text-zinc-300 hover:border-white/25 hover:text-white'
+                          }`}
+                        >
+                          {topic.label}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
+              </div>
 
-                {status.type === 'success' && (
-                  <div
-                    role="status"
-                    className="flex items-start gap-2.5 rounded-xl border border-emerald-400/35 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200"
-                  >
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
-                    <span>{status.message}</span>
-                  </div>
-                )}
-
-                {status.type === 'error' && (
-                  <div
-                    role="alert"
-                    className="flex items-start gap-2.5 rounded-xl border border-rose-400/35 bg-rose-500/10 px-4 py-3 text-sm text-rose-200"
-                  >
-                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
-                    <span>{status.message}</span>
-                  </div>
-                )}
-
-                <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
+              {/* Action Footer */}
+              <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
+                <div className="flex flex-wrap items-center gap-3">
                   <MagneticButton
-                    type="submit"
-                    disabled={status.type === 'loading'}
-                    className="rounded-xl bg-emerald-500 px-6 py-3.5 text-sm font-semibold text-zinc-950 shadow-[0_0_28px_-6px_rgba(16,185,129,0.55)] transition-all hover:bg-emerald-400 disabled:opacity-60 disabled:cursor-not-allowed"
+                    as="a"
+                    href={mailtoHref}
+                    className="group rounded-xl bg-emerald-500 px-5 py-3 text-sm font-semibold text-zinc-950 shadow-[0_0_28px_-6px_rgba(16,185,129,0.55)] transition-all hover:bg-emerald-400"
                   >
-                    {status.type === 'loading' ? (
-                      <>
-                        <Loader2 className="h-4 w-4 animate-spin" />
-                        <span>Sending...</span>
-                      </>
-                    ) : (
-                      <>
-                        <Send className="h-4 w-4" />
-                        <span>Send Message</span>
-                      </>
-                    )}
+                    <Mail className="h-4 w-4" />
+                    <span>Email Directly</span>
+                    <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                   </MagneticButton>
 
-                  <a
-                    href={SOCIAL_LINKS.email.href}
-                    className="text-xs font-mono text-zinc-400 hover:text-emerald-300 transition-colors break-all"
+                  <MagneticButton
+                    as="a"
+                    href={PERSONAL_INFO.resumeUrl}
+                    download={PERSONAL_INFO.resumeFilename}
+                    className="rounded-xl border border-white/12 bg-[#0d1218] px-5 py-3 text-sm font-semibold text-zinc-100 transition-colors hover:border-amber-400/45 hover:text-white"
                   >
-                    Or email {SOCIAL_LINKS.email.address} →
-                  </a>
+                    <Download className="h-4 w-4 text-amber-400" />
+                    <span>Resume PDF</span>
+                  </MagneticButton>
                 </div>
-              </form>
-            </div>
-          </div>
+
+                <a
+                  href={SOCIAL_LINKS.phone.href}
+                  className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 transition-colors hover:text-emerald-300"
+                >
+                  <Phone className="h-3.5 w-3.5 text-emerald-400" />
+                  <span>{SOCIAL_LINKS.phone.display}</span>
+                </a>
+              </div>
+            </TiltCard>
+          </motion.div>
         </div>
       </div>
     </section>
