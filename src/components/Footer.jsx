@@ -91,7 +91,7 @@ export default function Footer() {
 
         <div className="mt-8 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {currentYear} {PERSONAL_INFO.fullName}. Built with React, Framer Motion, GSAP &amp; Tailwind CSS.
+            © {currentYear} {PERSONAL_INFO.fullName}.
           </p>
           <p className="font-mono text-[11px] text-zinc-500">
             Python · Django · Flask · FastAPI · PostgreSQL · MySQL · React.js

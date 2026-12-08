@@ -1,7 +1,7 @@
 import bookMySalonPreview from '../assets/projects/bookmysalon-preview.jpg';
-import greenNestPreview from '../assets/projects/greennest-preview.svg';
+import greenNestPreview from '../assets/projects/greennest-preview.jpg';
 import umsPreview from '../assets/projects/ums-preview.svg';
-import netflixPreview from '../assets/projects/netflix-preview.svg';
+import readSpacePreview from '../assets/projects/readspace-preview.jpg';
 
 export const PROJECTS = [
   {
@@ -98,27 +98,39 @@ export const PROJECTS = [
     accent: 'from-blue-500 via-indigo-500 to-purple-500',
   },
   {
-    id: 'netflix-clone',
-    title: 'Netflix Clone',
-    subtitle: 'Responsive Streaming Discovery Web Application',
+    id: 'read-space',
+    title: 'READ Space',
+    subtitle: 'Reading Room Management & Slot Booking Platform',
     featured: false,
-    category: 'Frontend / API',
-    image: netflixPreview,
-    imageAlt: 'Netflix Clone streaming catalog interface preview',
+    category: 'Full-Stack App',
+    image: readSpacePreview,
+    imageAlt: 'READ Space reading room seat map and slot booking platform UI preview',
     shortDescription:
-      'A responsive Netflix-inspired streaming discovery application integrating React, Firebase authentication, and dynamic TMDB API movie catalogs.',
+      'A full-stack reading room slot-booking platform built with React, Redux Toolkit, and Django REST Framework featuring live seat maps, Razorpay payments, and analytics.',
     longDescription:
-      'A sleek media discovery experience featuring dynamic featured banners, categorized horizontal carousels hydrated from the TMDB API, trailer previews, and Firebase-backed authentication.',
-    technologies: ['React', 'Firebase', 'TMDB API'],
+      'READ Space streamlines reading room discovery, interactive seat selection, and monthly slot renewals for study spaces—combining JWT and Google OAuth authentication, pro-rata fee calculation, Razorpay checkout verification, automated email notifications, and a Chart.js admin console.',
+    technologies: [
+      'React',
+      'Redux Toolkit',
+      'Django',
+      'DRF',
+      'JWT',
+      'Razorpay',
+      'Chart.js',
+    ],
     features: [
-      'Responsive Netflix-inspired dark streaming layout',
-      'Dynamic movie & series rows via TMDB API',
-      'Firebase user authentication and session handling',
-      'Interactive featured showcase and smooth card hover transitions',
+      'JWT authentication with token refresh and Google OAuth sign-in',
+      'Interactive reading room seat layout with real-time availability',
+      '12-hour & 24-hour slot plans with automated pro-rata fee calculation',
+      'Razorpay checkout order creation and signature verification',
+      'Member dashboard for active desk passes, renewals, and booking history',
+      'Admin console for rooms, bulk seat generation, bookings, and users',
+      'Chart.js revenue, occupancy, and member analytics dashboard',
+      'Automated email alerts and ReportLab PDF invoice generation',
     ],
     liveUrl: null,
-    githubUrl: 'https://github.com/vishnu-raj-placeholder/netflix-clone',
-    githubIsPlaceholder: true,
-    accent: 'from-rose-500 via-purple-500 to-indigo-500',
+    githubUrl: 'https://github.com/amarsreevishnu/Slot_booking-App',
+    githubIsPlaceholder: false,
+    accent: 'from-orange-500 via-amber-500 to-emerald-500',
   },
 ];

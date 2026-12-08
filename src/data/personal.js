@@ -9,7 +9,7 @@ export const PERSONAL_INFO = {
   role: 'Python Developer',
   heroGreeting: "Hello, I'm Vishnu Raj R",
   heroTagline:
-    'Python Developer focused on developing, testing, and maintaining robust backend systems and clean web interfaces using Django, Flask, FastAPI, PostgreSQL, MySQL, and React.js.',
+    'Python Developer focused on developing, testing, and maintaining robust backend systems and clean web interfaces using Django, DRF, FastAPI, PostgreSQL, and React.js.',
   location: 'Thiruvananthapuram, Kerala',
   availabilityBadge: 'Open to Python & Full-Stack Opportunities',
   resumeUrl: (import.meta.env && import.meta.env.VITE_RESUME_URL) || '/Vishnu_Raj_R_Resume.pdf',

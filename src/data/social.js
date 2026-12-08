@@ -24,13 +24,13 @@ export const SOCIAL_LINKS = {
   },
   github: {
     label: 'GitHub',
-    url: 'https://github.com/vishnu-raj-placeholder',
+    url: 'https://github.com/amarsreevishnu',
     handle: '@vishnu-raj-placeholder',
     isPlaceholder: true,
   },
   linkedin: {
     label: 'LinkedIn',
-    url: 'https://www.linkedin.com/in/vishnu-raj-placeholder',
+    url: 'https://www.linkedin.com/in/vishnu-raj-r-b889a1367',
     handle: 'linkedin.com/in/vishnu-raj-placeholder',
     isPlaceholder: true,
   },

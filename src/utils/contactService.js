@@ -89,7 +89,9 @@ export async function submitContactMessage(payload, options = {}) {
   }
 
   if (config.provider === 'web3forms') {
-    const response = await fetch('https://api.web3forms.com/submit', {
+  const response = await fetch(
+    'https://api.web3forms.com/submit',
+    {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -97,24 +99,29 @@ export async function submitContactMessage(payload, options = {}) {
       },
       body: JSON.stringify({
         access_key: config.web3formsKey,
-        from_name: sanitized.name,
+        from_name: 'Vishnu Portfolio',
+        name: sanitized.name,
         email: sanitized.email,
         subject: `[Portfolio] ${sanitized.subject}`,
         message: sanitized.message,
       }),
       signal: options.signal,
-    });
-
-    const data = await response.json().catch(() => null);
-    if (!response.ok || !data?.success) {
-      throw new Error(data?.message || 'Unable to send message via Web3Forms.');
     }
+  );
 
-    return {
-      ok: true,
-      message: 'Your message has been sent successfully. Thank you for reaching out!',
-    };
+  const data = await response.json().catch(() => null);
+
+  if (!response.ok || !data?.success) {
+    throw new Error(
+      data?.message || 'Unable to send message via Web3Forms.'
+    );
   }
+
+  return {
+    ok: true,
+    message: 'Your message has been sent successfully. Thank you for reaching out!',
+  };
+}
 
   if (config.provider === 'emailjs') {
     const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {

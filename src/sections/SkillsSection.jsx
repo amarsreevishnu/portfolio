@@ -37,7 +37,7 @@ export default function SkillsSection() {
             className="mb-0 lg:mb-0"
           />
          </div>
-         <div className="mx-auto max-w-6xl xl:max-w-7xl 2xl:max-w-[82rem] px-4 sm:px-6"> 
+         <div className="mx-auto max-w-6xl xl:max-w-7xl 2xl:max-w-[82rem] px-4 sm:px-6 pb-4"> 
           {/* Category Filter Pills (scrollable horizontally on narrow phones without overflow) */}
           <div
             role="tablist"

@@ -338,7 +338,8 @@ export default function HeroPortrait() {
       </div>
 
       <p className="mt-2 font-mono text-[10px] sm:text-[11px] tracking-[0.18em] uppercase text-zinc-500/80 select-none">
-        Move or Drag to Tilt
+        {/* Move or Drag to Tilt */}
+        VISHNU RAJ R
       </p>
     </motion.div>
   );
